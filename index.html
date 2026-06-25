@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samy Sweaters</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#f6f2ec;
+color:#222;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 30px;
+background:#111;
+color:white;
+position:sticky;
+top:0;
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+}
+
+.hero{
+text-align:center;
+padding:70px 20px;
+background:#e9e2d6;
+}
+
+.hero h1{
+font-size:36px;
+}
+
+.container{
+padding:40px;
+max-width:1200px;
+margin:auto;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 6px 18px rgba(0,0,0,0.08);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card img{
+width:100%;
+height:260px;
+object-fit:cover;
+}
+
+.card-content{
+padding:12px;
+}
+
+.price{
+font-weight:bold;
+color:#444;
+margin:6px 0;
+}
+
+button{
+width:100%;
+padding:10px;
+border:none;
+background:#111;
+color:white;
+cursor:pointer;
+border-radius:6px;
+}
+
+.cart-btn{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#111;
+color:white;
+padding:14px;
+border-radius:50%;
+cursor:pointer;
+}
+
+.cart-box{
+position:fixed;
+right:20px;
+bottom:80px;
+background:white;
+width:280px;
+padding:12px;
+display:none;
+border-radius:10px;
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.whatsapp{
+position:fixed;
+left:20px;
+bottom:20px;
+background:#25D366;
+color:white;
+padding:14px;
+border-radius:50%;
+text-decoration:none;
+font-size:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">SAMY SWEATERS</div>
+</header>
+
+<section class="hero">
+<h1>Abrigos & Hoodies Premium</h1>
+<p>Estilo minimalista, moderno y elegante</p>
+</section>
+
+<div class="container">
+<div class="grid" id="grid"></div>
+</div>
+
+<div class="cart-btn" onclick="toggleCart()">🛒 <span id="count">0</span></div>
+<div class="cart-box" id="cartBox"></div>
+
+<a class="whatsapp" href="https://wa.me/50687442100" target="_blank">💬</a>
+
+<script>
+
+let cart=[];
+
+/* 🧥 TODA LA COLECCIÓN COMPLETA */
+let products=[
+
+/* --- TU PRIMEROS ABRIGOS --- */
+{
+name:"Abrigo Pull&Bear Beige",
+price:36000,
+img:"https://static.pullandbear.net/2/photos/2025/I/0/2/p/7560/503/612/7560503612_2_20_8.jpg?t=1750692682490"
+},
+{
+name:"Abrigo Negro Clásico",
+price:38000,
+img:"https://tse2.mm.bing.net/th/id/OIP.SHwZHCDFCK27vCFhlxDArQHaHa"
+},
+{
+name:"Abrigo Bershka Urbano",
+price:34000,
+img:"https://static.bershka.net/assets/public/54d5/872b/62d042e5a439/b00173d41335/07077033250-a2d/07077033250-a2d.jpg"
+},
+{
+name:"Chaqueta Beige Minimal",
+price:32000,
+img:"https://static.bershka.net/assets/public/a9e5/cbe7/ee8041779bde/57b042e26a47/07069700605-p/07069700605-p.jpg"
+},
+{
+name:"Abrigo Oversize Gris",
+price:35000,
+img:"https://static.bershka.net/assets/public/66bf/7d1c/94444e10ad96/7449124836ca/07059700606-p/07059700606-p.jpg"
+},
+{
+name:"Chaqueta Street Style",
+price:30000,
+img:"https://static.bershka.net/assets/public/adce/01e8/1ae34e41b7b9/e4c89ffabb1d/02245538812-a5o/02245538812-a5o.jpg"
+},
+{
+name:"Abrigo Largo Elegante",
+price:40000,
+img:"https://static.bershka.net/assets/public/0eba/bbe3/ef7d423a9f9e/ea883d70d43a/07077173401-p/07077173401-p.jpg"
+},
+{
+name:"Chaqueta Urbana Moderna",
+price:31000,
+img:"https://static.pullandbear.net/2/photos/2025/I/0/2/p/7560/504/400/7560504400_2_20_8.jpg"
+},
+
+/* --- HOODIES NUEVOS --- */
+{
+name:"Tommy Hilfiger Hoodie",
+price:45000,
+img:"https://tommy-europe.scene7.com/is/image/TommyEurope/MW0MW28677_DW5_main_listing?$plp_max_225$"
+},
+{
+name:"Street Black Hoodie",
+price:32000,
+img:"https://i.pinimg.com/originals/49/8e/ab/498eab64d1f4170afbd210581f6a8eab.png"
+},
+{
+name:"Denim Tears Blue Hoodie",
+price:48000,
+img:"https://jacketpop.com/wp-content/uploads/2023/08/Denim-Tears-Blue-Hoodie-510x510.webp"
+},
+{
+name:"Pink Women Hoodie",
+price:28000,
+img:"https://i5.walmartimages.com/seo/Outfmvch-Hoodies-Womens-Hoodies-Women-S-Solid-Color-Zipperless-Long-Sleeved-Pullover-Hooded-Sweater-Zip-Up-Hoodie-Women-Pink-L_233af747-4cf0-4efe-a9bc-256a4d8cb35c.jpeg"
+},
+{
+name:"Pull&Bear Hoodie Beige",
+price:36000,
+img:"https://static.pullandbear.net/2/photos/2025/I/0/2/p/7560/504/400/7560504400_2_20_8.jpg"
+},
+{
+name:"Urban Hoodie Grey",
+price:31000,
+img:"https://static.pullandbear.net/2/photos/2024/I/0/2/p/7590/524/401/7590524401_4_1_8.jpg"
+}
+
+];
+
+function render(){
+
+let grid=document.getElementById("grid");
+grid.innerHTML="";
+
+products.forEach((p,i)=>{
+grid.innerHTML+=`
+<div class="card">
+<img src="${p.img}">
+<div class="card-content">
+<h3>${p.name}</h3>
+<p class="price">₡${p.price}</p>
+<button onclick="add(${i})">Agregar</button>
+</div>
+</div>
+`;
+});
+
+}
+
+function add(i){
+cart.push(products[i]);
+document.getElementById("count").innerText=cart.length;
+}
+
+function toggleCart(){
+let box=document.getElementById("cartBox");
+box.style.display=box.style.display=="block"?"none":"block";
+
+box.innerHTML=cart.map(p=>`
+<p>${p.name} - ₡${p.price}</p>
+`).join("");
+}
+
+render();
+
+</script>
+
+</body>
+</html>
